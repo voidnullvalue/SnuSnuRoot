@@ -116,7 +116,7 @@ carrier_start() {
 }
 
 if ! carrier_up; then
-  echo "carrier absent -> spawn deterministic app_process64 carrier"
+  echo "carrier absent -> spawn carrier via carrier_launcher.sh"
   carrier_start || fail_phase "$PHASE_B_CARRIER_START" "carrier start failed before hwbinder was attempted"
   echo "carrier respawned, PONG"
 else
